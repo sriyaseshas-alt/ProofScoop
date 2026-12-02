@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ProofScoop: check your whey before you buy it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F6F7;--card:#FFFFFF;--ink:#13222C;--mute:#566872;--line:#D5DFE4;--ok:#17805A;--okbg:#E2F3EB;--acc:#2A6A91;--accbg:#E3EFF6;--warn:#A5651A;--on:#FFFFFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1920;--card:#14252E;--ink:#E5EEF2;--mute:#94A7B2;--line:#263A45;--ok:#4CC38A;--okbg:#14382B;--acc:#74B1D3;--accbg:#173545;--warn:#E0A44F;--on:#0D1920;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1920;--card:#14252E;--ink:#E5EEF2;--mute:#94A7B2;--line:#263A45;--ok:#4CC38A;--okbg:#14382B;--acc:#74B1D3;--accbg:#173545;--warn:#E0A44F;--on:#0D1920;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 56px}
+.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:20px;display:flex;gap:10px;align-items:center}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--ok);display:inline-block}
+.brand span{font-family:Figtree,system-ui,sans-serif;font-weight:500;font-size:14px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+h1{font-size:clamp(32px,6vw,52px);font-weight:700;margin:32px 0 12px;max-width:16ch}
+.lede{color:var(--mute);max-width:52ch;margin:0 0 24px;font-size:18px}
+#heroArt{width:300px}#heroArt svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hero{grid-template-columns:1fr}#heroArt{order:-1;width:240px;margin:8px auto 0}}
+.check{display:flex;gap:10px;flex-wrap:wrap}
+.check input{flex:1 1 220px;font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:600;padding:14px 22px;border:0;border-radius:10px;background:var(--acc);color:var(--on);cursor:pointer}
+button:hover{filter:brightness(1.08)}
+input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0;align-items:center;color:var(--mute);font-size:14px}
+.chip{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;padding:6px 12px;font-weight:500;font-size:14px;border-radius:999px}
+.cert{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.cert[hidden]{display:none}
+.head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.ring{width:96px;height:96px;flex:none}
+.stamp{display:inline-block;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--okbg);color:var(--ok)}
+.stamp.bad{background:var(--accbg);color:var(--warn)}
+.cert h2{font-size:26px;margin:8px 0 2px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.m{border-top:2px solid var(--line);padding-top:8px}
+.m b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:26px;line-height:1.1}
+.m small{color:var(--mute);font-size:14px}
+.bar{margin:10px 0}
+.bar .l{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:4px}
+.track{height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--acc);border-radius:7px;transition:width .5s ease}
+.fill.g{background:var(--ok)}.fill.w{background:var(--mute)}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--ok);font-weight:500;font-size:14px}
+.t{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin:10px 0 2px;font-size:15px}
+.t div:nth-child(odd){color:var(--mute)}.t div:nth-child(even){text-align:right;font-weight:500}
+.t .bad{color:var(--warn)}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+section.tool{margin-top:52px}
+section.tool h2{font-size:28px;margin-bottom:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}
+label{display:block;font-weight:600;margin:0 0 6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=number],input[type=text],select{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.out{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}
+.out b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:30px;line-height:1.1}
+.out small{color:var(--mute)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;color:var(--ink);border-radius:0;padding:10px 18px}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.fl button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:500;font-size:14px;display:flex;gap:8px;align-items:center}
+.fl button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.fl i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid var(--line)}
+.rgrid{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center}
+#rtub svg,#sach svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.rgrid{grid-template-columns:1fr}#rtub{max-width:170px;margin:0 auto}}
+.tips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center;font-size:14px;color:var(--mute)}
+.tips button{background:var(--accbg);color:var(--ink);padding:7px 14px;font-size:14px;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--acc);padding-top:8px;font-size:15px}
+.steps li::before{content:"Step " counter(s);display:block;font-weight:600;font-size:14px;color:var(--acc)}
+.tgrid{display:grid;grid-template-columns:160px 1fr;gap:28px;align-items:start}
+@media(max-width:700px){.tgrid{grid-template-columns:1fr}#sach{max-width:140px;margin:0 auto}}
+.thanks{margin-top:14px;padding:12px 14px;background:var(--okbg);color:var(--ok);border-radius:10px;font-weight:500}
+.thanks[hidden]{display:none}
+footer{margin-top:48px;color:var(--mute);font-size:14px;max-width:64ch}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><i></i>ProofScoop <span>for Man Matters whey</span></div>
+  <div class="hero">
+    <div>
+      <h1>See what is in your tub before you buy it.</h1>
+      <p class="lede">Type the batch code printed on the pack to see its protein, its full lab report and whether it passed every test.</p>
+      <form class="check" id="f" autocomplete="off">
+        <label for="code" style="position:absolute;left:-9999px">Batch code</label>
+        <input id="code" placeholder="Batch code, for example MM-WP-0412">
+        <button type="submit">Check batch</button>
+      </form>
+      <div class="chips">Try a sample batch:
+        <button type="button" class="chip" data-c="MM-WP-0412">MM-WP-0412</button>
+        <button type="button" class="chip" data-c="MM-WP-0509">MM-WP-0509</button>
+        <button type="button" class="chip" data-c="MM-WP-0613">MM-WP-0613</button>
+      </div>
+    </div>
+    <div id="heroArt"></div>
+  </div>
+
+  <div class="cert" id="cert" hidden aria-live="polite"></div>
+
+  <section class="tool" id="range">
+    <h2>Pick your whey and your flavour.</h2>
+    <p class="sub">Customers asked for more flavours in the concentrate and for an isolate. This is the range I propose.</p>
+    <div class="panel">
+      <div class="seg" id="seg" role="group" aria-label="Whey type"><button type="button" data-k="Concentrate" aria-pressed="true">Whey concentrate</button><button type="button" data-k="Isolate" aria-pressed="false">Whey isolate</button></div>
+      <div class="fl" id="fl" role="group" aria-label="Flavour"></div>
+      <div class="rgrid"><div id="rtub"></div><div id="rspec"></div></div>
+    </div>
+  </section>
+
+  <section class="tool" id="value">
+    <h2>Is the price fair for the protein?</h2>
+    <p class="sub">Price alone says little. Compare what you pay for each 25 g of actual protein.</p>
+    <div class="panel">
+      <div class="row">
+        <div><label for="price">Price per kg: <span id="pv"></span></label>
+          <input type="range" id="price" min="1200" max="2999" step="50" value="1899"></div>
+        <div><label for="pro">Protein per 100 g of powder (g)</label>
+          <input type="number" id="pro" min="40" max="95" step="0.5" value="78"></div>
+      </div>
+      <div class="out">
+        <div><b id="o1">-</b><small>to get 25 g of protein</small></div>
+        <div><b id="o2">-</b><small>per 30 g scoop</small></div>
+        <div><b id="o3">-</b><small>position in the ₹1,200 to ₹2,999 range</small></div>
+      </div>
+      <div class="tips">Starting prices to test, not final:
+        <button type="button" data-p="1899">Concentrate ₹1,899</button>
+        <button type="button" data-p="2999">Isolate ₹2,999</button>
+      </div>
+      <h3 style="font-size:18px;margin:22px 0 4px">Isolate price against the market</h3><p class="sub" style="margin-bottom:6px">Concentrate stays at ₹1,899 per kg, already below the roughly ₹2,800 to ₹3,300 listed for other concentrate-led whey. The isolate is set about 14% under the average of three market isolates.</p><div id="mkt"></div><p class="note">Market prices per kg come from retail listings read in 2026: <a href="https://www.flipkart.com/muscleblaze-raw-isolate-whey-protein/p/itmepkw8s3jgdcnf" style="color:var(--acc)">MuscleBlaze 1 kg</a>, <a href="https://flipkart.com/muscleblaze-100-clean-raw-whey-isolate-27g-protein-per-scoop-easy-digest/p/itmab0a6a0876184" style="color:var(--acc)">MuscleBlaze 2 kg</a> and <a href="https://m.indiamart.com/city/ghaziabad/avvatar-whey-protein.html" style="color:var(--acc)">Avvatar Isorich 2 kg</a>. They change often, so recheck before launch.</p>
+    </div>
+  </section>
+
+  <section class="tool" id="trial">
+    <h2>Try it before you commit.</h2>
+    <p class="sub">Customers told us they want to test the powder, for example to check for an amino acid spike, before buying a full tub. A single-serve sachet lets them do that at low risk.</p>
+    <form class="panel" id="tf">
+      <div class="tgrid">
+        <div id="sach"></div>
+        <div>
+          <div class="row">
+            <div><label for="nm">Your name</label><input type="text" id="nm" required></div>
+            <div><label for="tt">Whey type</label><select id="tt"><option>Concentrate</option><option>Isolate</option></select></div>
+            <div><label for="tf2">Flavour</label><select id="tf2"></select></div>
+          </div>
+          <ol class="steps">
+            <li>Request a sachet in the flavour you want to try.</li>
+            <li>Scan its batch code here and read the full lab report.</li>
+            <li>Mix it, rate taste and mixing, then decide on a tub.</li>
+          </ol>
+          <p style="margin:18px 0 0"><button type="submit">Request a trial sachet</button></p>
+          <div class="thanks" id="th" hidden></div>
+          <p class="note">For Man Matters, every request shows which type and flavour people want, and every rating shows what to fix before launch.</p>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <footer>This is a prototype built from customer interviews. All batch numbers, lab results, flavours and pack art shown here are sample or concept material to demonstrate the idea, not official Man Matters products. A real launch would use results from an accredited lab and the testing requirements of FSSAI. Sweetener percentages are concept figures. Market prices come from public retail listings read in 2026 and change often.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;');
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const TC={Concentrate:'#2A6A91',Isolate:'#17805A'};
+const R={Concentrate:{pro:78,kcal:385,best:'Everyday protein at a fair price, now in flavours.',fl:[['Chocolate','#5B3A29'],['Cold Coffee','#7A5638'],['Vanilla','#E8D9A8'],['Cookies & Cream','#9A9AA6'],['Mango','#F2A31B'],['Banana','#EFD04A'],['Unflavoured','#CFD8DC']]},Isolate:{pro:90,kcal:365,best:'Lower carbs and lactose, for lean gains and sensitive stomachs.',fl:[['Chocolate','#5B3A29'],['Vanilla','#E8D9A8'],['Cold Coffee','#7A5638'],['Kesar Pista','#D9A23A'],['Mixed Berry','#B33A6B'],['Unflavoured','#CFD8DC']]}};
+const B={
+ 'MM-WP-0412':{t:'Concentrate',flav:'Unflavoured',pro:78.4,kcal:385,n:78.4,aa:77.9,m:4.1,sw:'None added',sp:0},
+ 'MM-WP-0509':{t:'Concentrate',flav:'Chocolate',pro:76.1,kcal:392,n:76.1,aa:75.5,m:4.4,sw:'Stevia',sp:0.6},
+ 'MM-WP-0613':{t:'Isolate',flav:'Vanilla',pro:90.2,kcal:368,n:90.2,aa:89.5,m:3.8,sw:'Stevia',sp:0.4}
+};
+function tub(col,k,f,w){const c=TC[k];return '<svg viewBox="0 0 160 220" role="img" aria-label="Concept pack of Man Matters whey '+k.toLowerCase()+', '+esc(f)+'"><rect x="22" y="6" width="116" height="30" rx="7" fill="#1A2A35"/><path d="M34 14h92M34 22h92M34 30h92" stroke="#fff" stroke-opacity=".12"/><rect x="14" y="30" width="132" height="178" rx="14" fill="'+col+'"/><rect x="14" y="30" width="30" height="178" rx="14" fill="#fff" fill-opacity=".14"/><rect x="26" y="60" width="108" height="112" rx="8" fill="#fff" fill-opacity=".96"/><rect x="26" y="60" width="108" height="8" rx="4" fill="'+c+'"/><text x="80" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#13222C" font-family="Bricolage Grotesque,system-ui,sans-serif">Man Matters</text><text x="80" y="109" text-anchor="middle" font-size="10" fill="#566872" font-family="Figtree,system-ui,sans-serif">Whey '+k+'</text><circle cx="80" cy="128" r="6" fill="'+col+'" stroke="#D5DFE4"/><text x="80" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#13222C" font-family="Figtree,system-ui,sans-serif">'+esc(f)+'</text><text x="80" y="166" text-anchor="middle" font-size="9" fill="#566872" font-family="Figtree,system-ui,sans-serif">1 kg</text></svg>'}
+function sachet(col,k,f){return '<svg viewBox="0 0 120 190" role="img" aria-label="Concept trial sachet, '+k.toLowerCase()+', '+esc(f)+'"><path d="M14 14h92v10l-6 4v146l6 4v8H14v-8l6-4V28l-6-4z" fill="'+col+'"/><path d="M14 14h92" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 3"/><rect x="26" y="52" width="68" height="84" rx="6" fill="#fff" fill-opacity=".95"/><text x="60" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#13222C" font-family="Bricolage Grotesque,system-ui,sans-serif">Man Matters</text><text x="60" y="92" text-anchor="middle" font-size="8.5" fill="#566872" font-family="Figtree,system-ui,sans-serif">Trial sachet, 30 g</text><text x="60" y="112" text-anchor="middle" font-size="9.5" font-weight="600" fill="#13222C" font-family="Figtree,system-ui,sans-serif">'+esc(f)+'</text><text x="60" y="126" text-anchor="middle" font-size="8" fill="#566872" font-family="Figtree,system-ui,sans-serif">Scan the batch code</text></svg>'}
+function heroArt(){return '<svg viewBox="0 0 300 250" role="img" aria-label="Concept packs of Man Matters whey concentrate and isolate"><circle cx="150" cy="150" r="100" fill="var(--accbg)"/><g transform="translate(6 40) scale(.8)">'+tub('#5B3A29','Concentrate','Chocolate').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g><g transform="translate(160 40) scale(.8)">'+tub('#E8D9A8','Isolate','Vanilla').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g><g transform="translate(96 4) scale(.9)">'+tub('#D9A23A','Isolate','Kesar Pista').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g></svg>'}
+function tests(b){const g=(b.n-b.aa)/b.n*100,ok=g<2;return [
+ ['Protein and authenticity',[['Total protein (nitrogen test)',b.n+' g per 100 g',1],['Amino acid profile',b.aa+' g per 100 g',1],['Amino acid spike check',g.toFixed(1)+'% gap, limit 2%',ok],['Melamine and urea screen','Not detected',1],['Label claim check','Matches the label',1]]],
+ ['Contaminants',[['Heavy metals (lead, arsenic, cadmium, mercury)','Below limits',1],['Aflatoxin M1','Below limit',1],['Pesticide residues','Below limits',1]]],
+ ['Microbiology',[['Total plate count','Within limit',1],['Yeast and mould','Within limit',1],['Coliforms and E. coli','Absent',1],['Salmonella','Absent in 25 g',1],['Staphylococcus aureus','Not detected',1]]],
+ ['Composition',[['Moisture',b.m+' %',1],['Fat and sugar','Matches the label',1],['Lactose',b.t==='Isolate'?'Very low':'Present, not lactose free',1],['Sweeteners and additives',b.sp?'Stevia '+b.sp+'% of powder, no sugar':'None added',1]]],
+ ['Sports safety',[['Banned substances screen','Not detected',1]]],
+ ['Performance and shelf life',[['Mixability and solubility','Dissolves, no clumps',1],['Shelf-life stability','Stable for the labelled shelf life',1]]]
+]}
+function ring(p,t){const c=2*Math.PI*36,ok=p===t;return '<svg class="ring" viewBox="0 0 96 96" role="img" aria-label="'+p+' of '+t+' tests passed"><circle cx="48" cy="48" r="36" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="48" cy="48" r="36" fill="none" stroke="'+(ok?'var(--ok)':'var(--warn)')+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*p/t).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 48 48)"/><text x="48" y="53" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Bricolage Grotesque,system-ui,sans-serif">'+p+'/'+t+'</text></svg>'}
+function bar(t,v,g){return '<div class="bar"><div class="l"><span>'+t+'</span><span>'+v+' g per 100 g</span></div><div class="track"><div class="fill '+g+'" style="width:0" data-w="'+v+'"></div></div></div>'}
+function show(raw){
+  const c=raw.trim().toUpperCase(),b=B[c],el=$('cert');el.hidden=false;
+  if(!b){el.innerHTML='<span class="stamp bad">Batch not found</span><h2>We could not find '+(c?c.replace(/[<>&]/g,''):'that code')+'</h2><p class="sub">Check the code printed on the pack, or try one of the sample batches.</p>';return}
+  const G=tests(b);let tot=0,pas=0;G.forEach(g=>g[1].forEach(r=>{tot++;if(r[2])pas++}));
+  const ok=pas===tot,gap=(b.n-b.aa)/b.n*100;
+  el.innerHTML='<div class="head">'+ring(pas,tot)+'<div><span class="stamp'+(ok?'':' bad')+'">'+(ok?'All tests passed':'Needs review')+' (sample data)</span><h2>Batch '+c+'</h2><p class="sub" style="margin:0">Whey '+b.t.toLowerCase()+', '+b.flav+'. Tested by an independent lab.</p></div></div>'+
+  '<div class="grid"><div class="m"><b>'+b.pro+' g</b><small>protein per 100 g</small></div><div class="m"><b>'+(b.pro/b.kcal*100).toFixed(1)+' g</b><small>protein per 100 kcal</small></div><div class="m"><b>'+(b.sp||0)+'%</b><small>stevia sweetener, of powder</small></div><div class="m"><b>Verified</b><small>third-party certificate</small></div></div>'+
+  '<h3 style="font-size:18px">Amino acid spike check</h3><p class="sub" style="margin-bottom:6px">Protein measured from nitrogen should match protein found as amino acids. A big gap suggests added fillers.</p>'+bar('Protein from nitrogen test',b.n,'')+bar('Protein from amino acids',b.aa,'g')+
+  '<p style="margin:10px 0 18px;font-weight:600">Gap: '+gap.toFixed(1)+'% '+(gap<2?'(within the 2% limit)':'(above the 2% limit)')+'</p>'+
+  '<h3 style="font-size:18px;margin-bottom:6px">Full lab report, '+tot+' tests</h3>'+
+  G.map((g,i)=>'<details'+(i===0?' open':'')+'><summary>'+g[0]+'<span>'+g[1].filter(r=>r[2]).length+' of '+g[1].length+' passed</span></summary><div class="t">'+g[1].map(r=>'<div>'+r[0]+'</div><div'+(r[2]?'':' class="bad"')+'>'+r[1]+'</div>').join('')+'</div></details>').join('')+
+  '<p class="note">Sample data for demonstration only.</p>';
+  requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();show($('code').value)});
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('code').value=b.dataset.c;show(b.dataset.c)}));
+const SW={Concentrate:{'Chocolate':0.6,'Cold Coffee':0.5,'Vanilla':0.4,'Cookies & Cream':0.7,'Mango':0.6,'Banana':0.5,'Unflavoured':0},Isolate:{'Chocolate':0.5,'Vanilla':0.4,'Cold Coffee':0.4,'Kesar Pista':0.5,'Mixed Berry':0.5,'Unflavoured':0}};
+let kind='Concentrate',fi=0;
+function calc(){const p=+$('price').value,pr=Math.min(95,Math.max(40,+$('pro').value||78));$('pv').textContent=inr(p);$('o1').textContent=inr(p/1000*25*100/pr);$('o2').textContent=inr(p/1000*30);const pos=(p-1200)/(2999-1200);$('o3').textContent=pos<.34?'Lower third':pos<.67?'Middle third':'Upper third'}
+function range(){
+  const d=R[kind],f=d.fl[fi];
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+  $('fl').innerHTML=d.fl.map((x,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===fi)+'"><i style="background:'+x[1]+'"></i>'+esc(x[0])+'</button>').join('');
+  $('rtub').innerHTML=tub(f[1],kind,f[0]);
+  $('rspec').innerHTML='<h3 style="font-size:22px;margin-bottom:6px">Whey '+kind.toLowerCase()+', '+esc(f[0])+'</h3><p class="sub">'+d.best+'</p><div class="grid"><div class="m"><b>'+d.pro+' g</b><small>protein per 100 g</small></div><div class="m"><b>'+(d.pro/d.kcal*100).toFixed(1)+' g</b><small>protein per 100 kcal</small></div><div class="m"><b>'+(SW[kind][f[0]]||0)+'%</b><small>stevia sweetener, of powder</small></div><div class="m"><b>'+d.fl.length+'</b><small>flavours in this range</small></div></div><p class="sub" style="margin:0 0 4px">Sweetener in every flavour (stevia, % of powder)</p><div class="t">'+d.fl.map(x=>'<div>'+esc(x[0])+'</div><div>'+(SW[kind][x[0]]||0)+'%</div>').join('')+'</div><p class="note">Concept range and sample figures. Pack art is illustrative, not official Man Matters packaging.</p>';
+  $('pro').value=d.pro;$('price').value=kind==='Isolate'?2999:1899;calc();
+}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;fi=0;range()});
+$('fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fi=+b.dataset.i;range()});
+$('price').addEventListener('input',calc);$('pro').addEventListener('input',calc);
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{$('price').value=b.dataset.p;calc()}));
+function sach(){const k=$('tt').value,f=R[k].fl.find(x=>x[0]===$('tf2').value)||R[k].fl[0];$('sach').innerHTML=sachet(f[1],k,f[0])}
+function opts(){const k=$('tt').value;$('tf2').innerHTML=R[k].fl.map(x=>'<option>'+esc(x[0])+'</option>').join('');sach()}
+$('tt').addEventListener('change',opts);$('tf2').addEventListener('change',sach);
+$('tf').addEventListener('submit',e=>{e.preventDefault();const t=$('th');t.hidden=false;t.textContent='Thanks, '+$('nm').value.trim()+'. Your '+$('tt').value.toLowerCase()+' sachet in '+$('tf2').value.toLowerCase()+' is noted. This is a prototype, so nothing is saved or sent.'});
+const MK=[['MuscleBlaze Raw Whey Isolate, 1 kg',3739,''],['MuscleBlaze Raw Whey Isolate, 2 kg',3560,''],['Avvatar Isorich isolate, 2 kg',3125,''],['Market average of the three',3475,'w'],['Man Matters isolate, proposed',2999,'g']];
+$('mkt').innerHTML=MK.map(x=>'<div class="bar"><div class="l"><span>'+x[0]+'</span><span>'+inr(x[1])+' per kg</span></div><div class="track"><div class="fill '+x[2]+'" style="width:'+(x[1]/40)+'%"></div></div></div>').join('');
+$('heroArt').innerHTML=heroArt();
+range();opts();
+</script>
+</body>
+</html>
